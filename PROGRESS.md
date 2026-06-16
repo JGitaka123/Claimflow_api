@@ -162,6 +162,15 @@ of it must filter by `tenant_id` explicitly.
   new tenant-facing route, new ops config. No change to auth, tenant isolation, rate-limiting,
   PHI handling, or migrations → auto-merge eligible once CI is green.
 
+## Follow-up — SDK publish-readiness (this PR)
+- `scripts/check-sdk-publish.sh` (wired into the `sdk-drift` CI job): proves both SDKs build into
+  well-formed, **publishable** artifacts WITHOUT publishing. Node: `build` + `npm pack --dry-run`
+  → asserts not-private, tarball carries README + compiled `dist/`, no source/test leakage. Python:
+  `python -m build` + `twine check` → asserts wheel carries the package modules and no tests leak.
+  De-risks the publish STOP GATE: packaging errors fail in CI instead of at `npm publish` /
+  `twine upload` time. **Still does not publish — publication remains Jesse's manual step**
+  (documented in `packages/sdk-node/README.md` → Publishing).
+
 ## Cross-cutting follow-ups / debts
 
 - **OpenAPI 3.1 spec** does not exist in the repo yet. The operating rules require it as the

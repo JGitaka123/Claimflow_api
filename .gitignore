@@ -51,6 +51,8 @@ logs/
 venv/
 .venv/
 *.egg-info/
+# Python sdist/wheel build dir (publish-readiness check; dist/ already ignored)
+sdks/python/build/
 
 # Turborepo / build cache
 .turbo/
