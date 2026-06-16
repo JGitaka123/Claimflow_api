@@ -80,3 +80,17 @@ Do not edit `src/generated/types.ts` by hand. Regenerate from the spec:
 bash scripts/generate-sdks.sh            # regenerate TS + Python + docs
 bash scripts/generate-sdks.sh --check    # CI guard: fail if out of date
 ```
+
+## Publishing (manual gate)
+
+Publication is a deliberate manual step (not done by CI). CI continuously proves
+the package is publishable via `scripts/check-sdk-publish.sh` (build + `npm pack
+--dry-run`, asserting the tarball carries compiled `dist/` + README and no source
+leakage). To publish:
+
+```bash
+pnpm --filter @claimflow/sdk-node build
+cd packages/sdk-node
+npm publish --access public      # requires npm auth; bump version first if needed
+```
+The Python SDK publishes from `sdks/python` with `python -m build && twine upload dist/*`.

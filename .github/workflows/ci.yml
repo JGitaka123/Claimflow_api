@@ -81,7 +81,8 @@ jobs:
       - name: Install codegen + SDK Python deps
         # datamodel-code-generator is pinned so the regenerate-and-diff drift
         # check is reproducible (with --formatters builtin, no black/isort vars).
-        run: pip install "datamodel-code-generator==0.61.0" "pydantic[email]>=2.6" requests pytest
+        # build + twine power the publish-readiness check below.
+        run: pip install "datamodel-code-generator==0.61.0" "pydantic[email]>=2.6" requests pytest build twine
 
       - name: Regenerate SDKs/docs and assert no drift from openapi.yaml
         run: bash scripts/generate-sdks.sh --check
@@ -94,6 +95,11 @@ jobs:
         # setup-python interpreter that has the deps, and puts the package dir on
         # sys.path for `import claimflow`.
         run: cd sdks/python && python -m pytest -q
+
+      - name: SDK publish-readiness (no publish)
+        # Proves both SDKs build into well-formed publishable artifacts; never
+        # publishes. Catches packaging errors before the manual publish gate.
+        run: bash scripts/check-sdk-publish.sh
 
   api-integration:
     name: API Integration (Postgres)
