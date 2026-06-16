@@ -148,8 +148,12 @@ of it must filter by `tenant_id` explicitly.
   gated by `METRICS_AUTH_TOKEN`.
 - **Prometheus alert rules** (`ops/prometheus/alerts.yaml`): committed config that ops scrapes;
   covers the brief's required alerts (RLS denial, auth-failure spike, metering fail-open) plus
-  DB down, outbox backlog, queue failures, and a p95-latency SLO. No Grafana dashboard JSON
-  shipped (deferred — ops team owns dashboard UX).
+  DB down, outbox backlog, queue failures, and a p95-latency SLO.
+- **Grafana dashboard** (`ops/grafana/claimflow-overview.json` + README, follow-up): 12 panels
+  visualising every metric exposed at `/metrics` — header stats (DB up, uptime, outbox, fail-open,
+  RLS), request rate by status, p95 latency by route with SLO threshold line, auth failures by
+  kind, RLS denials cumulative, claims by status, audit decisions, queue jobs by state. Pairs
+  1:1 with the alert rules. Closes the "dashboards" half of the original brief.
 - openapi.yaml gains `/v1/usage` (drift check green); SDKs regenerated.
 - Tests: 4 new log-context unit tests; 4 new observability tests (new counters in /metrics
   payload, `api_key` failure bumps counter on bad key, `/health/ready` 503 on broken DB,
